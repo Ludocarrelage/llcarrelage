@@ -8,7 +8,7 @@
   const counter=document.getElementById("tileStoryCounter");
   const progress=document.getElementById("tileStoryProgress");
   const labels=["L’ancien carrelage","Dépose au burineur","Préparation du support","Pose du nouveau carrelage","Jointoiement et nettoyage","Le sol terminé"];
-  const layers={bare:section.querySelector(".tile-story-bare"),glue:section.querySelector(".tile-story-glue"),fresh:section.querySelector(".tile-story-new"),grout:section.querySelector(".tile-story-grout"),hammer:section.querySelector(".tile-story-hammer"),trowel:section.querySelector(".tile-story-trowel"),sponge:section.querySelector(".tile-story-sponge"),complete:section.querySelector(".tile-story-complete")};
+  const layers={bare:section.querySelector(".tile-story-bare"),glue:section.querySelector(".tile-story-glue"),fresh:section.querySelector(".tile-story-new"),grout:section.querySelector(".tile-story-grout"),hammer:section.querySelector(".tile-story-hammer"),level:section.querySelector(".tile-story-level"),trowel:section.querySelector(".tile-story-trowel"),sponge:section.querySelector(".tile-story-sponge"),complete:section.querySelector(".tile-story-complete")};
   const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
   // Chaque carreau est un élément SVG indépendant : le burineur le fracture
   // puis le retire au rythme exact du défilement (réversible).
@@ -173,6 +173,18 @@
     renderInstallation(active<3?0:active===3?phase:1);
     jointLines.forEach(line=>line.style.opacity=String(active<4?0:active===4?clamp(phase*3):1));
     show(layers.hammer,active===1?1:0);
+    // Le niveau se pose progressivement, puis la bulle se centre entre les repères.
+    if(layers.level){
+      const p=clamp(active===2?phase:0);
+      show(layers.level,active===2?clamp(p*6):0);
+      const arrival=clamp(p/.35);
+      const y=215-95*(1-arrival);
+      const angle=(1-arrival)*-7;
+      layers.level.setAttribute("transform","translate(320 "+y.toFixed(1)+") rotate("+angle.toFixed(1)+")");
+      const bubble=layers.level.querySelector(".tile-story-level-bubble");
+      if(bubble)bubble.setAttribute("transform","translate("+((1-clamp((p-.35)/.45))*-13).toFixed(1)+" 0)");
+    }
+
 
     if(active!==3)show(layers.trowel,0);
     show(layers.sponge,active===4?1:0);
