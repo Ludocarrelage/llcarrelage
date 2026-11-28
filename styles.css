@@ -3419,3 +3419,27 @@ textarea {
     visibility: hidden;
   }
 }
+
+
+/* Mention visible uniquement sur les visuels de présentation des prestations.
+   Les photos de chantiers réels, la terrasse, le logo et les cartes sont exclus. */
+.card:has(> img.service-card-image[src^="/images/prestations/"]),
+.service-hero-panel:has(> img.service-hero-image[src^="/images/prestations/"]) {
+  position: relative;
+}
+.card:has(> img.service-card-image[src^="/images/prestations/"])::after,
+.service-hero-panel:has(> img.service-hero-image[src^="/images/prestations/"])::before {
+  content: "Photo d’illustration";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: rgba(22, 27, 30, .84);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  pointer-events: none;
+}
