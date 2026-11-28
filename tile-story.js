@@ -84,15 +84,19 @@
   const glueStrips=[],newTiles=[],jointLines=[];
   const tileWidth=128,tileHeight=80;
   if(bed&&laid&&joints){
-    for(let row=0;row<4;row++){
-      const y=58+row*tileHeight;
+    // Quatre passes verticales du haut vers le bas, sans changer de sens.
+    for(let col=0;col<4;col++){
+      const x=64+col*tileWidth;
       const strip=make("g",{},bed);
-      make("rect",{x:64,y,width:512,height:tileHeight,fill:"#99968d"},strip);
-      for(let x=69;x<576;x+=12){
-        make("path",{d:"M"+x+" "+y+"v"+tileHeight,stroke:"#e5dfd3","stroke-width":5,"stroke-linecap":"butt"},strip);
-        make("path",{d:"M"+(x+3)+" "+y+"v"+tileHeight,stroke:"#6e6c65","stroke-width":1.5,opacity:.5},strip);
+      make("rect",{x,y:58,width:tileWidth,height:320,fill:"#99968d"},strip);
+      for(let ridge=x+7;ridge<x+tileWidth;ridge+=12){
+        make("path",{d:"M"+ridge+" 58 V378",stroke:"#e5dfd3","stroke-width":5,"stroke-linecap":"butt"},strip);
+        make("path",{d:"M"+(ridge+3)+" 58 V378",stroke:"#6e6c65","stroke-width":1.5,opacity:.5},strip);
       }
       glueStrips.push(strip);
+    }
+    for(let row=0;row<4;row++){
+      const y=58+row*tileHeight;
       for(let col=0;col<4;col++){
         const x=64+col*tileWidth;
         const group=make("g",{},laid);
@@ -110,7 +114,7 @@
   }
   function renderInstallation(value){
     const p=clamp(value);
-    // 0–45 % : le peigne étale le mortier-colle rangée par rangée.
+    // 0–45 % : le peigne étale le mortier-colle en passes verticales du haut vers le bas.
     // 45–100 % : les carreaux se posent dans le même ordre, en laissant les sillons visibles devant.
     const glueProgress=clamp(p/.45);
     const placementProgress=clamp((p-.45)/.55);
@@ -118,10 +122,10 @@
       const local=clamp(glueProgress*4-i);
       strip.style.opacity=String(local>0?1:0);
 
-      const clipWidth=(512*local).toFixed(2);
+      const clipHeight=(320*local).toFixed(2);
       // Un masque SVG indépendant révèle progressivement les stries sous le peigne.
       const mask=strip._mask;
-      if(mask)mask.setAttribute("width",clipWidth);
+      if(mask)mask.setAttribute("height",clipHeight);
     });
     newTiles.forEach((tile,i)=>{
       const local=clamp(placementProgress*newTiles.length-i);
@@ -133,7 +137,7 @@
         const position=glueProgress*4;
         const row=Math.min(3,Math.floor(position));
         const fraction=position-row;
-        layers.trowel.setAttribute("transform","translate("+(64+fraction*512)+" "+(58+row*80+35)+") rotate(0)");
+        layers.trowel.setAttribute("transform","translate("+(64+row*128+64)+" "+(58+fraction*320)+") rotate(90)");
       }else{
         layers.trowel.setAttribute("transform","translate(610 390)");
       }
@@ -145,9 +149,9 @@
   const defs=section.querySelector(".tile-story-scene defs");
   glueStrips.forEach((strip,i)=>{
     const clip=make("clipPath",{id:"tile-glue-clip-"+i},defs);
-    make("rect",{class:"tile-story-glue-mask",x:64,y:58+i*80,width:0,height:80},clip);
+    make("rect",{class:"tile-story-glue-mask",x:64+i*128,y:58,width:128,height:0},clip);
     strip.setAttribute("clip-path","url(#tile-glue-clip-"+i+")");
-    strip.appendChild(make("rect",{x:64,y:58+i*80,width:512,height:80,fill:"transparent"},strip));
+    strip.appendChild(make("rect",{x:64+i*128,y:58,width:128,height:320,fill:"transparent"},strip));
     strip._mask=clip.querySelector("rect");
   });
   let scheduled=false;
