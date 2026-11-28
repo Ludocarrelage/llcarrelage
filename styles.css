@@ -3483,3 +3483,36 @@ textarea {
 .geo-city-list li{break-inside:avoid;margin:0 0 7px}
 .geo-city-list a{color:var(--ink);text-decoration:underline}
 @media(max-width:600px){.geo-coverage-map{height:390px}.geo-city-list ul{columns:1}}
+
+/* Animation pédagogique de rénovation, liée au défilement */
+.tile-story{padding:clamp(54px,7vw,100px) max(22px,calc((100vw - 1300px)/2));background:#f5f0e9;color:#26353a}
+.tile-story-intro{max-width:780px;margin-bottom:26px}
+.tile-story-intro h2{font-size:clamp(2rem,4vw,3.8rem);line-height:1.08;margin:12px 0}
+.tile-story-intro>p:last-child{color:#696c68;line-height:1.6}
+.tile-story-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,70px)}
+.tile-story-sticky{position:sticky;top:calc(50vh - 230px);height:460px;align-self:start;display:flex;align-items:center}
+.tile-story-visual{width:100%;background:#26353a;border-radius:20px;box-shadow:0 22px 50px #1a292a25;padding:16px;overflow:hidden}
+.tile-story-scene{display:block;width:100%;height:auto;max-height:350px}
+.tile-story-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;padding:6px 12px 15px}
+.tile-story-caption span{color:#f18a4d;font-weight:800;font-size:.8rem}
+.tile-story-caption strong{font-size:clamp(.85rem,1.5vw,1.15rem)}
+.tile-story-progress{height:4px;background:#546064;border-radius:6px;overflow:hidden}
+.tile-story-progress span{display:block;height:100%;width:0;background:#ef722c;transition:width .12s linear}
+.tile-story-steps{min-width:0}
+.tile-story-step{min-height:74vh;display:flex;flex-direction:column;justify-content:center;opacity:.38;transition:opacity .3s ease}
+.tile-story-step.is-active{opacity:1}
+.tile-story-step>span{font-size:.83rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b75c2d}
+.tile-story-step h3{font-size:clamp(1.7rem,3vw,2.7rem);line-height:1.15;margin:15px 0}
+.tile-story-step p{max-width:440px;line-height:1.7;color:#626966}
+.tile-story-step .btn{align-self:start;margin-top:22px}
+.tile-story-disclaimer{font-size:.75rem;color:#6b6d69;margin-top:20px}
+.tile-story-bare,.tile-story-glue,.tile-story-new,.tile-story-grout{opacity:0}
+.tile-story-tool,.tile-story-complete{opacity:0;transform-box:fill-box;transform-origin:center}
+.tile-story-hammer{transition:opacity .2s}
+.tile-story-visual[data-stage="1"] .tile-story-hammer{animation:tile-hammer .3s ease-in-out infinite alternate}
+.tile-story-visual[data-stage="3"] .tile-story-trowel{animation:tile-tool-sweep 1.8s ease-in-out infinite alternate}
+.tile-story-visual[data-stage="4"] .tile-story-sponge{animation:tile-tool-sweep 1.8s ease-in-out infinite alternate}
+@keyframes tile-hammer{from{translate:0 -7px}to{translate:0 8px}}
+@keyframes tile-tool-sweep{from{translate:-18px 0}to{translate:22px 0}}
+@media(max-width:800px){.tile-story{padding:54px 18px}.tile-story-layout{display:block}.tile-story-sticky{top:90px;height:auto;z-index:3;pointer-events:none}.tile-story-visual{pointer-events:auto;max-width:600px;margin:auto;padding:8px;border-radius:14px}.tile-story-scene{max-height:230px}.tile-story-step{min-height:65vh;justify-content:flex-end;padding:0 12px 32px}.tile-story-steps{margin-top:5vh}.tile-story-caption{padding:0 9px 10px}.tile-story-step h3{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){.tile-story-step{transition:none}.tile-story-visual[data-stage] .tile-story-tool{animation:none!important}.tile-story-progress span{transition:none}}
