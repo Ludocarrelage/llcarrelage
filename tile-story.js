@@ -137,11 +137,11 @@
         const position=glueProgress*4;
         const row=Math.min(3,Math.floor(position));
         const fraction=position-row;
-        layers.trowel.setAttribute("transform","translate("+(64+row*128+64)+" "+(58+fraction*320)+") rotate(90)");
+        // X stays fixed throughout each pass; only Y increases as the user scrolls.\n        layers.trowel.setAttribute("transform","translate("+(64+row*128+64)+" "+(58+fraction*320)+")");
       }else{
         layers.trowel.setAttribute("transform","translate(610 390)");
       }
-      layers.trowel.style.translate="0 0";
+      layers.trowel.style.translate="0 0";\n      layers.trowel.style.transform="none";
       layers.trowel.style.opacity=String(p<.45?1:0);
     }
   }
