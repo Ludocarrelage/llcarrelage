@@ -3468,3 +3468,18 @@ textarea {
 .coverage-map-note {margin:0;padding:0 18px 16px;font-size:.72rem;line-height:1.5;color:#596166;}
 .coverage-contact-link {display:block;margin-top:18px;}
 @media(max-width:700px){.coverage-map-surface{height:350px}.coverage-pin-tooltip{font-size:.66rem}.coverage-pin-home .coverage-pin-tooltip{max-width:125px;white-space:normal;text-align:center}.coverage-map-heading{padding:14px 14px 6px}}
+
+/* Carte géographique réelle OpenStreetMap / Leaflet */
+.geo-coverage{background:#f6f1e9;color:var(--ink);border:5px solid rgba(255,255,255,.92);border-radius:10px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.2)}
+.geo-coverage-heading{display:flex;flex-direction:column;gap:4px;padding:17px 18px}
+.geo-coverage-heading strong{font-size:1.2rem}
+.geo-coverage-heading span{font-size:.8rem;color:#596166}
+.geo-coverage-map{height:clamp(360px,39vw,510px);width:100%;background:#e8e4da;z-index:0}
+.geo-map-loading{padding:30px;color:#596166}
+.geo-map-note{font-size:.75rem;line-height:1.55;padding:12px 18px;margin:0;color:#596166}
+.geo-city-list{padding:0 18px 18px;font-size:.83rem}
+.geo-city-list summary{cursor:pointer;font-weight:700}
+.geo-city-list ul{columns:2;list-style:none;padding:10px 0;margin:0}
+.geo-city-list li{break-inside:avoid;margin:0 0 7px}
+.geo-city-list a{color:var(--ink);text-decoration:underline}
+@media(max-width:600px){.geo-coverage-map{height:390px}.geo-city-list ul{columns:1}}
