@@ -131,7 +131,7 @@
     "@id": "https://llcarrelage.fr/#entreprise"
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261128-flatfloor" />
+  <link rel="stylesheet" href="styles.css?v=20261128-burinage" />
   <link rel="stylesheet" href="/home-douche.css?v=20261109a" />
   <link rel="stylesheet" href="/zones-intervention/zones.css" />
   <script defer src="/analytics.js?v=20260915a" data-measurement-id="G-SXH7NXSBTZ"></script>
@@ -218,8 +218,10 @@
               <rect x="52" y="46" width="536" height="344" rx="8" fill="#161f22" opacity=".28"/>
               <rect x="64" y="58" width="512" height="320" fill="#b9a58f"/>
               <g clip-path="url(#tile-floor-clip)">
-                <rect x="64" y="58" width="512" height="320" fill="url(#tile-old)"/>
-                <rect class="tile-story-bare" x="64" y="58" width="512" height="320" fill="#bcb7ae"/>
+                <rect x="64" y="58" width="512" height="320" fill="#bcb7ae"/>
+                <g class="tile-story-old-tiles"></g>
+                <g class="tile-story-debris"></g>
+                <rect class="tile-story-bare" x="64" y="58" width="512" height="320" fill="#bcb7ae" opacity="0"/>
                 <rect class="tile-story-glue" x="64" y="58" width="512" height="320" fill="url(#tile-adhesive)"/>
                 <rect class="tile-story-new" x="64" y="58" width="512" height="320" fill="url(#tile-new)"/>
                 <rect class="tile-story-grout" x="64" y="58" width="512" height="320" fill="url(#tile-new)"/>
@@ -718,7 +720,7 @@
   </nav>
 
   <script src="script.js?v=20260915a"></script>
-  <script defer src="/tile-story.js?v=20261128b"></script>
+  <script defer src="/tile-story.js?v=20261128c"></script>
 </body>
 </html>
 
