@@ -3529,3 +3529,7 @@ textarea {
  .tile-story-step{min-height:62svh;justify-content:flex-end;padding:16px 12px 38px}
  .tile-story-visual{box-shadow:0 12px 30px #1a292a25}
 }
+
+/* Sol présenté à plat, vue du dessus, sans perspective isométrique */
+.tile-story-scene{max-height:350px;object-fit:contain}
+.tile-story-visual{isolation:isolate}
