@@ -88,10 +88,10 @@
     for(let col=0;col<4;col++){
       const x=64+col*tileWidth;
       const strip=make("g",{},bed);
-      make("rect",{x,y:58,width:tileWidth,height:320,fill:"#99968d"},strip);
+      make("rect",{x,y:58,width:tileWidth,height:320,fill:"#a9a59b"},strip);
       for(let ridge=x+7;ridge<x+tileWidth;ridge+=12){
-        make("path",{d:"M"+ridge+" 58 V378",stroke:"#e5dfd3","stroke-width":5,"stroke-linecap":"butt"},strip);
-        make("path",{d:"M"+(ridge+3)+" 58 V378",stroke:"#6e6c65","stroke-width":1.5,opacity:.5},strip);
+        make("path",{d:"M"+ridge+" 58 V378",stroke:"#eae5da","stroke-width":6,"stroke-linecap":"butt"},strip);
+        make("path",{d:"M"+(ridge+3)+" 58 V378",stroke:"#66645e","stroke-width":3,opacity:.75},strip);
       }
       glueStrips.push(strip);
     }
@@ -114,7 +114,8 @@
   }
   function renderInstallation(value){
     const p=clamp(value);
-    // 0–45 % : le peigne étale le mortier-colle en passes verticales du haut vers le bas.
+    // 0–45 % : les dents du peigne avancent du haut vers le bas,
+    // révélant derrière elles les sillons du mortier-colle.
     // 45–100 % : les carreaux se posent dans le même ordre, en laissant les sillons visibles devant.
     const glueProgress=clamp(p/.45);
     const placementProgress=clamp((p-.45)/.55);
@@ -134,8 +135,8 @@
     });
     if(layers.trowel){
       if(p<.45){
-        const position=glueProgress*4;
-        const row=Math.min(3,Math.floor(Math.min(position,3.999999)));
+        const position=Math.min(glueProgress*4,3.999999);
+        const row=Math.floor(position);
         const fraction=position-row;
         // X stays fixed throughout each pass; only Y increases as the user scrolls.
         layers.trowel.setAttribute("transform","translate("+(64+row*128+64)+" "+(58+fraction*320)+")");
