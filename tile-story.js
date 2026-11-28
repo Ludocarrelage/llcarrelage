@@ -26,8 +26,11 @@
     show(layers.fresh,clamp((active-3)*2+phase*2));
     show(layers.grout,clamp((active-4)*3+phase*3));
     show(layers.hammer,active===1?1:0);
+    if(layers.hammer)layers.hammer.style.translate=active===1?`${Math.round(Math.sin(phase*Math.PI*10)*7)}px ${Math.round(phase*14-7)}px`:"0 0";
     show(layers.trowel,active===3?1:0);
+    if(layers.trowel)layers.trowel.style.translate=active===3?`${Math.round((phase-.5)*95)}px 0`:"0 0";
     show(layers.sponge,active===4?1:0);
+    if(layers.sponge)layers.sponge.style.translate=active===4?`${Math.round((phase-.5)*95)}px 0`:"0 0";
     show(layers.complete,active===5?clamp(phase*3):0);
     steps.forEach((step,i)=>step.classList.toggle("is-active",i===active));
     if(caption)caption.textContent=labels[active];

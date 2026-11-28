@@ -3516,3 +3516,16 @@ textarea {
 @keyframes tile-tool-sweep{from{translate:-18px 0}to{translate:22px 0}}
 @media(max-width:800px){.tile-story{padding:54px 18px}.tile-story-layout{display:block}.tile-story-sticky{top:90px;height:auto;z-index:3;pointer-events:none}.tile-story-visual{pointer-events:auto;max-width:600px;margin:auto;padding:8px;border-radius:14px}.tile-story-scene{max-height:230px}.tile-story-step{min-height:65vh;justify-content:flex-end;padding:0 12px 32px}.tile-story-steps{margin-top:5vh}.tile-story-caption{padding:0 9px 10px}.tile-story-step h3{font-size:1.8rem}}
 @media(prefers-reduced-motion:reduce){.tile-story-step{transition:none}.tile-story-visual[data-stage] .tile-story-tool{animation:none!important}.tile-story-progress span{transition:none}}
+
+/* Image maintenue à l'écran pendant le défilement des six étapes */
+.tile-story-layout{align-items:stretch}
+.tile-story-sticky{position:sticky;top:max(95px,calc((100svh - 460px)/2));align-self:start;z-index:2}
+.tile-story-step{min-height:75svh}
+.tile-story-visual[data-stage] .tile-story-tool{animation:none!important}
+@media(max-width:800px){
+ .tile-story-layout{display:block}
+ .tile-story-sticky{position:sticky;top:88px;height:auto;align-self:auto;z-index:4}
+ .tile-story-steps{position:relative;margin-top:0}
+ .tile-story-step{min-height:62svh;justify-content:flex-end;padding:16px 12px 38px}
+ .tile-story-visual{box-shadow:0 12px 30px #1a292a25}
+}
