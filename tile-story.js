@@ -76,6 +76,80 @@
       }
     }
   }
+  // Pose synchronisée au scroll : le peigne dépose de véritables sillons,
+  // puis les carreaux descendent un par un sur le lit de colle.
+  const bed=section.querySelector(".tile-story-adhesive-bed");
+  const laid=section.querySelector(".tile-story-laid-tiles");
+  const joints=section.querySelector(".tile-story-joints");
+  const glueStrips=[],newTiles=[],jointLines=[];
+  const tileWidth=128,tileHeight=80;
+  if(bed&&laid&&joints){
+    for(let row=0;row<4;row++){
+      const y=58+row*tileHeight;
+      const strip=make("g",{},bed);
+      make("rect",{x:64,y,width:512,height:tileHeight,fill:"#99968d"},strip);
+      for(let x=69;x<576;x+=12){
+        make("path",{d:"M"+x+" "+y+"v"+tileHeight,stroke:"#e5dfd3","stroke-width":5,"stroke-linecap":"butt"},strip);
+        make("path",{d:"M"+(x+3)+" "+y+"v"+tileHeight,stroke:"#6e6c65","stroke-width":1.5,opacity:.5},strip);
+      }
+      glueStrips.push(strip);
+      for(let col=0;col<4;col++){
+        const x=64+col*tileWidth;
+        const group=make("g",{},laid);
+        make("rect",{x:x+2,y:y+2,width:tileWidth-4,height:tileHeight-4,rx:1,fill:(row+col)%3===0?"#d0d0cb":"#dddcd5",stroke:"#b7b7b0","stroke-width":1.5},group);
+        make("path",{d:"M"+(x+18)+" "+(y+19)+" l42 -6 m19 46 l29 -9",stroke:"#c2c1bb","stroke-width":1.5,fill:"none",opacity:.75},group);
+        group.style.opacity="0";
+        newTiles.push({group,row,col,x,y});
+      }
+    }
+    for(let row=0;row<4;row++)for(let col=0;col<4;col++){
+      const x=64+col*tileWidth,y=58+row*tileHeight;
+      const line=make("rect",{x:x+1,y:y+1,width:tileWidth-2,height:tileHeight-2,fill:"none",stroke:"#f5f0e9","stroke-width":4},joints);
+      jointLines.push(line);
+    }
+  }
+  function renderInstallation(value){
+    const p=clamp(value);
+    // 0–45 % : le peigne étale le mortier-colle rangée par rangée.
+    // 45–100 % : les carreaux se posent dans le même ordre, en laissant les sillons visibles devant.
+    const glueProgress=clamp(p/.45);
+    const placementProgress=clamp((p-.45)/.55);
+    glueStrips.forEach((strip,i)=>{
+      const local=clamp(glueProgress*4-i);
+      strip.style.opacity=String(local>0?1:0);
+
+      const clipWidth=(512*local).toFixed(2);
+      // Un masque SVG indépendant révèle progressivement les stries sous le peigne.
+      const mask=strip._mask;
+      if(mask)mask.setAttribute("width",clipWidth);
+    });
+    newTiles.forEach((tile,i)=>{
+      const local=clamp(placementProgress*newTiles.length-i);
+      tile.group.style.opacity=String(local===0?0:1);
+      tile.group.setAttribute("transform","translate(0 "+(-24*(1-local)).toFixed(2)+")");
+    });
+    if(layers.trowel){
+      if(p<.45){
+        const position=glueProgress*4;
+        const row=Math.min(3,Math.floor(position));
+        const fraction=position-row;
+        layers.trowel.setAttribute("transform","translate("+(64+fraction*512)+" "+(58+row*80+35)+") rotate(0)");
+      }else{
+        layers.trowel.setAttribute("transform","translate(610 390)");
+      }
+      layers.trowel.style.translate="0 0";
+      layers.trowel.style.opacity=String(p<.45?1:0);
+    }
+  }
+  // clipPath local à chaque bande pour que la colle ne précède jamais le peigne
+  const defs=section.querySelector(".tile-story-scene defs");
+  glueStrips.forEach((strip,i)=>{
+    const clip=make("clipPath",{id:"tile-glue-clip-"+i},defs);
+    make("rect",{class:"tile-story-glue-mask",x:64,y:58+i*80,width:0,height:80},clip);
+    strip.setAttribute("clip-path","url(#tile-glue-clip-"+i+")");
+    strip.appendChild(make("rect",{x:64,y:58+i*80,width:512,height:80,fill:"transparent"},strip));
+    strip._mask=clip.querySelector("rect");
+  });
   let scheduled=false;
   function update(){
     scheduled=false;
@@ -89,13 +163,11 @@
     visual.dataset.stage=String(active);
     show(layers.bare,0);
     renderRemoval(active<1?0:active===1?phase:1);
-    show(layers.glue,clamp((active-3)*3+phase*3));
-    show(layers.fresh,clamp((active-3)*2+phase*2));
-    show(layers.grout,clamp((active-4)*3+phase*3));
+    renderInstallation(active<3?0:active===3?phase:1);
+    jointLines.forEach(line=>line.style.opacity=String(active<4?0:active===4?clamp(phase*3):1));
     show(layers.hammer,active===1?1:0);
 
-    show(layers.trowel,active===3?1:0);
-    if(layers.trowel)layers.trowel.style.translate=active===3?`${Math.round((phase-.5)*95)}px 0`:"0 0";
+    if(active!==3)show(layers.trowel,0);
     show(layers.sponge,active===4?1:0);
     if(layers.sponge)layers.sponge.style.translate=active===4?`${Math.round((phase-.5)*95)}px 0`:"0 0";
     show(layers.complete,active===5?clamp(phase*3):0);
