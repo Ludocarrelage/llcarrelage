@@ -64,7 +64,7 @@
     <section class="sticky" aria-label="Animation du façonnage au défilement">
       <div class="stage">
         <div class="overlay"><p class="eyebrow">Votre finition</p><h2 id="name">Chanfrein à 45°</h2><p id="status" aria-live="off">Carreau brut — préparation du chant</p></div>
-        <svg viewBox="0 0 1000 550" role="img" aria-label="Carreau en perspective trois-quarts face. La meuleuse touche le chant frontal et suit exactement le défilement pour révéler le profil.">
+        <svg viewBox="0 0 1000 550" role="img" aria-label="Carreau vu depuis un angle de table, en trois quarts : chant avant en diagonale, meuleuse suivant le bord pendant le défilement.">
 <defs>
 <linearGradient id="stone" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f4eee5"/><stop offset="1" stop-color="#c5b9a8"/></linearGradient>
 <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7ccbc"/><stop offset="1" stop-color="#978b7d"/></linearGradient>
@@ -72,7 +72,8 @@
 <clipPath id="front-clip"><path d="M140 305H815V426H140Z"/></clipPath>
 </defs>
 <ellipse cx="505" cy="466" rx="415" ry="38" fill="#26363b" opacity=".14"/>
-<!-- Carreau épais vu de trois-quarts face : chant AVANT au premier plan -->
+<g id="slab-angle" transform="rotate(-12 500 320)">
+<!-- Carreau épais en diagonale, comme une table photographiée depuis son angle avant -->
 <path d="M140 305L815 305L910 232V350L815 426L140 426Z" fill="#a69b8c" stroke="#84776b" stroke-width="2"/>
 <path d="M140 305L235 232H910L815 305Z" fill="url(#stone)" stroke="#eee3d3" stroke-width="3"/>
 <path d="M140 305H815V426H140Z" fill="url(#front)"/>
@@ -87,7 +88,8 @@
 </g>
 <!-- Repère de section en bout, visible quand le profil est achevé -->
 <g id="section-reveal" opacity="0"><path id="section-shape" d="" fill="#f3e8d8" stroke="#fffaf0" stroke-width="3"/><path d="M815 305L910 232" stroke="#fffaf0" stroke-width="2" stroke-dasharray="6 6"/></g>
-<!-- La fraise est vue de face, inclinée au-dessus de l'arête avant, avec son bord inférieur au contact -->
+</g>
+<!-- Meuleuse au contact de l’arête diagonale : sa trajectoire est calculée dans le JS -->
 <g id="tool" transform="translate(-100 -260)">
 <g transform="translate(0 0)">
 <path d="M-166 190H-62Q-39 190-34 213L-32 243Q-34 260-56 262H-164Q-184 260-184 241V210Q-184 190-166 190Z" fill="#26483e" stroke="#1b342e" stroke-width="5"/>
@@ -140,5 +142,5 @@
 
 
 <script src="/script.js?v=20260812b" defer></script>
-<script src="/faconnage-carrelage/faconnage.js?v=20261204-scrollfix2" defer></script>
+<script src="/faconnage-carrelage/faconnage.js?v=20261204-angle-photo" defer></script>
 </body></html>
