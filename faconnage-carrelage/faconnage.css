@@ -61,3 +61,25 @@
 .faconnage-page .stage svg{width:100%;height:100%;object-fit:contain}
 .faconnage-page .overlay{backdrop-filter:blur(8px);background:rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(38,54,59,.09)}
 .faconnage-page .result{background:rgba(255,255,255,.94);box-shadow:0 7px 20px rgba(38,54,59,.08)}
+
+/* Catalogue de finitions : comparaison interactive et applications */
+.faconnage-showroom{max-width:1150px;margin:0 auto 72px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:30px;align-items:center;background:#fff;border:1px solid #e8e4de;border-radius:22px;padding:32px;box-shadow:0 20px 55px rgba(38,54,59,.07)}
+.faconnage-showroom-copy h3{font-size:clamp(1.45rem,2.4vw,2.25rem);line-height:1.2;margin:14px 0}
+.faconnage-showroom-copy p{line-height:1.7;color:var(--muted)}
+.faconnage-compare-control{margin:28px 0 10px}
+.faconnage-compare-control label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;gap:12px}
+.faconnage-compare-control output{color:var(--fac-orange)}
+.faconnage-compare-control input{display:block;width:100%;margin:16px 0;accent-color:var(--fac-orange);cursor:pointer}
+.faconnage-compare-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.faconnage-showroom-visual{border-radius:16px;background:radial-gradient(ellipse at center,#f7f7f5,#e6e5e0);padding:16px;min-width:0}
+.faconnage-showroom-visual svg{display:block;width:100%;height:auto}
+.faconnage-showroom-visual p{text-align:center;color:#777b75;font-size:11px;margin:4px 0 0}
+.faconnage-applications{max-width:1150px;margin:0 auto 64px}
+.faconnage-applications .section-header{text-align:left;margin-bottom:24px}
+.faconnage-applications h3{font-size:clamp(1.5rem,2.7vw,2.25rem);margin:10px 0}
+.faconnage-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.faconnage-app-grid article{padding:25px;border:1px solid #e7e2da;border-radius:16px;background:#fff}
+.faconnage-app-grid span{font-size:12px;font-weight:800;color:var(--fac-orange)}
+.faconnage-app-grid h4{font-size:19px;margin:13px 0 9px}
+.faconnage-app-grid p{line-height:1.6;color:var(--muted);margin:0}
+@media(max-width:750px){.faconnage-showroom{grid-template-columns:1fr;padding:20px;gap:15px}.faconnage-app-grid{grid-template-columns:1fr}}
