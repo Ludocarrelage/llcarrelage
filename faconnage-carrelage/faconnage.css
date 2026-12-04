@@ -44,3 +44,9 @@
 .faconnage-page .faconnage-timeline{display:flex;justify-content:space-between;gap:8px;max-width:900px;width:90%;color:var(--muted,#756b5f);font-size:11px;text-align:center}
 .faconnage-page .faconnage-timeline span{flex:1}
 @media(max-width:700px){.faconnage-page .faconnage-step-counter{font-size:12px;margin-top:12px}.faconnage-page .faconnage-timeline{font-size:9px;gap:2px}.faconnage-page .bar{margin-top:11px}}
+
+/* Fix: sticky scroll scrubbing, no animation auto-play */
+.faconnage-page .track{position:relative;height:360vh;min-height:1800px}
+.faconnage-page .track>.sticky{position:sticky;top:0;height:100vh;min-height:0;z-index:1}
+.faconnage-page .stage{isolation:isolate}
+@media(max-width:700px){.faconnage-page .track{height:310vh;min-height:1350px}}
