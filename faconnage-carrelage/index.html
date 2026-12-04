@@ -64,7 +64,38 @@
     <section class="sticky" aria-label="Animation du façonnage au défilement">
       <div class="stage">
         <div class="overlay"><p class="eyebrow">Votre finition</p><h2 id="name">Chanfrein à 45°</h2><p id="status" aria-live="off">Carreau brut — préparation du chant</p></div>
-        <svg viewBox="0 0 1000 550" role="img" aria-label="Illustration animée du façonnage d'un chant de carrelage"><defs><linearGradient id="stone" x2=".8" y2="1"><stop stop-color="#e4ddd0"/><stop offset="1" stop-color="#a59e92"/></linearGradient><linearGradient id="metal"><stop stop-color="#30383b"/><stop offset=".5" stop-color="#a9b5b7"/><stop offset="1" stop-color="#40484b"/></linearGradient></defs><ellipse cx="515" cy="450" rx="385" ry="48" fill="#344d4430"/><path d="M155 335 L790 335 L865 287 L865 400 L790 448 L155 448Z" fill="#aaa397" stroke="#827d74" stroke-width="2"/><path d="M155 335 L225 275 L865 275 L790 335Z" fill="url(#stone)" stroke="#b0a899" stroke-width="2"/><path d="M790 335 L865 275 L865 400 L790 448Z" fill="#9c9488"/><path id="cut" d="" fill="#e9e1d3" stroke="#f7f2e7" stroke-width="3"/><g id="tool" transform="translate(0,-230)"><g transform="translate(220 95) rotate(-23)"><rect x="-160" y="-35" width="230" height="70" rx="26" fill="#263a37"/><rect x="-35" y="-40" width="115" height="80" rx="16" fill="#526663"/><rect x="65" y="-30" width="60" height="60" rx="12" fill="url(#metal)"/><circle cx="145" cy="0" r="68" fill="#4d5554" stroke="#c6bda8" stroke-width="15"/><circle cx="145" cy="0" r="48" fill="#8d8a80" stroke="#6e756e" stroke-width="7"/><circle cx="145" cy="0" r="14" fill="#283d38"/><path d="M145 -48V48M97 0H193M110 -35L180 35M110 35L180 -35" stroke="#d7d2c8" stroke-width="5"/></g></g><g id="particles" opacity="0" fill="#fff8e6"><circle cx="390" cy="320" r="3"/><circle cx="410" cy="290" r="2"/><circle cx="430" cy="315" r="3"/><circle cx="450" cy="278" r="2"/><circle cx="470" cy="312" r="2"/></g></svg>
+        <svg viewBox="0 0 1000 550" role="img" aria-label="Vue trois-quarts de face : une meuleuse diamantée touche le chant avant du carreau et avance pendant le défilement">
+<defs><linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0e9df"/><stop offset="1" stop-color="#bdb4a7"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d6cbbd"/><stop offset="1" stop-color="#91887e"/></linearGradient><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#323d40"/><stop offset=".45" stop-color="#c5c6c1"/><stop offset="1" stop-color="#454c4d"/></linearGradient><clipPath id="edge-clip"><path d="M155 335H790V448H155Z"/></clipPath></defs>
+<ellipse cx="512" cy="468" rx="395" ry="43" fill="#26363b" opacity=".14"/>
+<!-- Perspective trois-quarts : surface supérieure et chant frontal visibles -->
+<path d="M155 335L790 335L870 270L870 392L790 448L155 448Z" fill="#a69c90" stroke="#847b70" stroke-width="2"/>
+<path d="M155 335L790 335L870 270L235 270Z" fill="url(#stone)" stroke="#d8cbb9" stroke-width="3"/>
+<path d="M155 335H790V448H155Z" fill="url(#edge)"/>
+<path d="M790 335L870 270V392L790 448Z" fill="#958b80"/>
+<path d="M235 270H870" stroke="#f8f4ed" stroke-width="3" opacity=".65"/>
+<!-- La matière usinée suit le bord avant, pas la face du carreau -->
+<g clip-path="url(#edge-clip)"><path id="cut" d="" fill="#f3eadc" stroke="#fefaf4" stroke-width="2"/></g>
+<path id="finish" d="" fill="none" stroke="#fff9ee" stroke-width="3" stroke-linecap="round"/>
+<!-- Meuleuse dessinée autour du point de contact réel : disque tangent au chant à y=335 -->
+<g id="tool" transform="translate(0,-245)">
+<g transform="translate(0 0)">
+<path d="M-180 234L-48 234Q-30 234-25 253L-27 279Q-32 299-55 299H-175Q-190 299-193 283L-193 253Q-193 234-180 234Z" fill="#24443c" stroke="#182d29" stroke-width="5"/>
+<path d="M-175 242H-83V290H-175Z" fill="#344b45"/>
+<path d="M-160 246V287M-147 246V287M-134 246V287" stroke="#192e2a" stroke-width="4"/>
+<rect x="-45" y="228" width="72" height="76" rx="15" fill="#596b65" stroke="#283a37" stroke-width="4"/>
+<path d="M-30 228L-48 197Q-51 190-41 186L-21 183Q-14 183-11 195L2 228" fill="#283d38"/>
+<rect x="14" y="244" width="36" height="43" rx="8" fill="url(#metal)" stroke="#485351" stroke-width="3"/>
+<path d="M36 245Q60 216 90 226Q120 235 123 263" fill="none" stroke="#323b3b" stroke-width="15" stroke-linecap="round"/>
+<g id="wheel-spin" transform="translate(80 283)">
+<circle r="52" fill="#69706c" stroke="#c9b89d" stroke-width="10"/>
+<circle r="42" fill="#a9a8a0" stroke="#606866" stroke-width="5"/>
+<path d="M0-36V36M-36 0H36M-25-25L25 25M25-25L-25 25" stroke="#e8e2d7" stroke-width="5" opacity=".9"/>
+<circle r="12" fill="#3a4845" stroke="#d6d2c8" stroke-width="4"/>
+</g>
+</g></g>
+<g id="particles" opacity="0" fill="#f7ede0"><circle cx="0" cy="0" r="3"/><circle cx="-16" cy="-12" r="2"/><circle cx="13" cy="-21" r="2"/><circle cx="24" cy="-6" r="3"/><circle cx="-8" cy="12" r="2"/><circle cx="35" cy="-30" r="2"/></g>
+<circle id="contact-point" cx="155" cy="335" r="5" fill="#ef681e" opacity="0"/>
+</svg>
         <div class="result" id="result">Faites défiler pour commencer</div>
       </div>
       <div class="bar" aria-hidden="true"><div id="fill"></div></div>
