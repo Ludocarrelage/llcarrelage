@@ -8,9 +8,11 @@ const progress=clamp((p-.09)/.79);
 // Bord diagonal du carreau : angle avant (433,425) vers angle arrière droit (899,205).
 const x=433+466*progress,y=425-220*progress;
 const lift=p<.09?175*(1-clamp(p/.09)):p>.88?175*clamp((p-.88)/.12):0;
-// Le disque est dessiné dans un groupe incliné : son point tangent est à (94,-45) + (0,45) avant rotation.
-// En coordonnées de scène, son point de contact est (94,0), corrigé par rotation de -16°.
-const contactLocalX=94*Math.cos(-16*Math.PI/180),contactLocalY=94*Math.sin(-16*Math.PI/180);
+// L'axe de la meuleuse suit exactement la pente du long chant (-25,3°).
+// Calcul du point bas réel du disque après rotation de son groupe : centre tourné + rayon 45.
+const angle=-25.3*Math.PI/180;
+const contactLocalX=94*Math.cos(angle)+45*Math.sin(angle);
+const contactLocalY=94*Math.sin(angle)-45*Math.cos(angle)+45;
 $('tool').setAttribute('transform',`translate(${(x-contactLocalX).toFixed(2)} ${(y-contactLocalY-lift).toFixed(2)})`);
 $('wheel-spin').setAttribute('transform',`translate(94 -45) rotate(${(progress*3600).toFixed(1)})`);
 const active=p>=.09&&p<=.88;
