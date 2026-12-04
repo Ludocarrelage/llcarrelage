@@ -23,17 +23,49 @@ $('tool').setAttribute('transform',`translate(${(x-contactLocalX).toFixed(2)} ${
 $('wheel-spin').setAttribute('transform',`translate(94 -45) rotate(${(progress*3600).toFixed(1)})`);
 const active=p>=.09&&p<=.88;
 $('particles').setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);$('particles').setAttribute('opacity',active&&progress>0&&progress<1?'.85':'0');
-const depth=profiles[profile].depth,px=x.toFixed(2),py=y.toFixed(2),bottom=(y+depth).toFixed(2);
-// Le profil progresse exactement derrière la fraise sur le long chant incliné.
-let face='',shadow='',highlight='',detail='';
+// Géométrie du chant : la matière travaillée comprend la surface supérieure,
+// la courbure ou le plan du biseau, et la face verticale résiduelle.
+const fmt=n=>n.toFixed(2),X=fmt(x),Y=fmt(y);
+let top='',face='',shadow='',highlight='',detail='',section='';
 if(progress>0){
-face=`M433 425L${px} ${py}L${px} ${bottom}L433 ${425+depth}Z`;
-shadow=`M433 ${425+depth-3}L${px} ${(y+depth-3).toFixed(2)}L${px} ${bottom}L433 ${425+depth}Z`;
-highlight=`M433 ${425+depth}L${px} ${bottom}`;
-detail=profile==='bevel'?highlight:profile==='fine'?`M433 427L${px} ${(y+2).toFixed(2)}`:`M433 432L${px} ${(y+7).toFixed(2)}`;
+  // Projection vers l'intérieur de la dalle, depuis son arête frontale.
+  const inward=profile==='bevel'?14:profile==='fine'?6:20;
+  const depth=profile==='bevel'?13:profile==='fine'?7:18;
+  const topStart=[433-inward,425-inward*.25],topEnd=[x-inward,y-inward*.25];
+  const A=`M${fmt(topStart[0])} ${fmt(topStart[1])}L${fmt(topEnd[0])} ${fmt(topEnd[1])}`;
+  const edge=`L${X} ${Y}L433 425Z`;
+  top=A+edge;
+  // Le biseau possède une facette plane; les rayons sont matérialisés par
+  // plusieurs facettes éclairées, de largeur et courbure différentes.
+  const strip=(d0,d1)=>`M433 ${fmt(425+d0)}L${X} ${fmt(y+d0)}L${X} ${fmt(y+d1)}L433 ${fmt(425+d1)}Z`;
+  if(profile==='bevel'){
+    face=strip(0,depth);
+    shadow=strip(depth-2,depth+1);
+    highlight=`M433 ${425+depth}L${X} ${fmt(y+depth)}`;
+    detail=`M433 425L${X} ${Y}`;
+    section=`M899 205L${fmt(899-inward)} ${fmt(205-inward*.25)}L899 ${205+depth}`;
+  }else{
+    const layers=profile==='fine'?3:7;
+    const paths=[];
+    for(let i=0;i<layers;i++){
+      const v=i/layers,w=(i+1)/layers;
+      const a=depth*(1-Math.sqrt(Math.max(0,1-v*v)));
+      const b=depth*(1-Math.sqrt(Math.max(0,1-w*w)));
+      paths.push(strip(a,b));
+    }
+    face=paths.join(' ');
+    shadow=strip(depth-3,depth);
+    highlight=`M433 ${fmt(425+depth)}L${X} ${fmt(y+depth)}`;
+    detail=`M433 ${fmt(425+depth*.45)}L${X} ${fmt(y+depth*.45)}`;
+    section=`M899 205Q${fmt(899-inward*.18)} ${fmt(205+depth*.55)} ${fmt(899-inward)} ${fmt(205+depth)}`;
+  }
 }
-$('profile-face').setAttribute('d',face);$('profile-shadow').setAttribute('d',shadow);$('profile-highlight').setAttribute('d',highlight);$('profile-depth').setAttribute('d',detail);
-$('section-shape').setAttribute('d',`M899 205L899 ${205+depth}`);
+$('profile-top').setAttribute('d',top);
+$('profile-face').setAttribute('d',face);
+$('profile-shadow').setAttribute('d',shadow);
+$('profile-highlight').setAttribute('d',highlight);
+$('profile-depth').setAttribute('d',detail);
+$('section-shape').setAttribute('d',section);
 const reveal=p>.94?'1':'0';$('section-reveal').setAttribute('opacity',reveal);$('profile-label').setAttribute('opacity',reveal);$('profile-label-text').textContent=profiles[profile].label;
 $('inspection').setAttribute('opacity',p>.88&&p<.94?'1':'0');
 const stage=p<.09?0:p<.17?1:p<.82?2:p<.94?3:4;
