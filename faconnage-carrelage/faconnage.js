@@ -11,8 +11,12 @@ const lift=p<.09?175*(1-clamp(p/.09)):p>.88?175*clamp((p-.88)/.12):0;
 // L'axe de la meuleuse suit exactement la pente du long chant (-25,3°).
 // Calcul du point bas réel du disque après rotation de son groupe : centre tourné + rayon 45.
 const angle=Math.atan2(205-425,899-433);
-const contactLocalX=94*Math.cos(angle)+45*Math.sin(angle);
-const contactLocalY=94*Math.sin(angle)-45*Math.cos(angle)+45;
+const centerX=94*Math.cos(angle)+45*Math.sin(angle);
+const centerY=94*Math.sin(angle)-45*Math.cos(angle);
+// Le disque touche le chant suivant sa normale, même quand l'outil est incliné.
+const normalX=-Math.sin(angle),normalY=Math.cos(angle);
+const contactLocalX=centerX+45*normalX;
+const contactLocalY=centerY+45*normalY;
 // Le disque conserve le même angle que l'arête, calculé sur les deux sommets réels.
 $('tool-angle').setAttribute('transform',`rotate(${(angle*180/Math.PI).toFixed(4)} 0 0)`);
 $('tool').setAttribute('transform',`translate(${(x-contactLocalX).toFixed(2)} ${(y-contactLocalY-lift).toFixed(2)})`);
@@ -40,5 +44,7 @@ $('result').textContent=p>.94?profiles[profile].end:'Façonnage : '+Math.round(p
 }
 function request(){if(!raf)raf=requestAnimationFrame(render)}
 document.querySelectorAll('[data-profile]').forEach(button=>button.addEventListener('click',()=>{profile=button.dataset.profile;document.querySelectorAll('[data-profile]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});$('name').textContent=profiles[profile].name;request()}));
+const comparison=$('faconnage-compare');
+if(comparison){const updateComparison=()=>{const v=Number(comparison.value),x=640*v/100;$('compare-mask-rect').setAttribute('width',x.toFixed(1));$('compare-divider').setAttribute('x1',x);$('compare-divider').setAttribute('x2',x);$('compare-handle').setAttribute('cx',x);$('compare-handle-arrows').setAttribute('transform',`translate(${x-320} 0)`);$('faconnage-compare-value').textContent=v+' %';const d=profile==='bevel'?'M263 260L582 140':profile==='fine'?'M263 254Q270 254 276 249L582 134':'M263 263Q276 262 283 251L582 137';$('compare-profile').setAttribute('d',d)};comparison.addEventListener('input',updateComparison);document.querySelectorAll('[data-profile]').forEach(button=>button.addEventListener('click',updateComparison));updateComparison()}
 addEventListener('scroll',request,{passive:true});addEventListener('resize',request);addEventListener('pageshow',request);render();
 })();
