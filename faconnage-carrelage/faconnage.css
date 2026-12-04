@@ -50,3 +50,8 @@
 .faconnage-page .track>.sticky{position:sticky;top:0;height:100vh;min-height:0;z-index:1}
 .faconnage-page .stage{isolation:isolate}
 @media(max-width:700px){.faconnage-page .track{height:310vh;min-height:1350px}}
+
+/* Gros plan sur le chant, à la manière de la référence photographique */
+.faconnage-page .stage{background:radial-gradient(ellipse at 52% 35%,#f8f8f6,#e4e3df)}
+.faconnage-page .stage svg{object-fit:contain}
+@media(max-width:700px){.faconnage-page .stage svg{min-width:100%}}
