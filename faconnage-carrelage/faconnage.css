@@ -36,3 +36,11 @@
 .faconnage-page .faconnage-cta .btn.secondary{color:#fff;border-color:#fff}
 @media(max-width:700px){.faconnage-intro{padding-top:120px}.faconnage-page .choices button{flex:1 1 100%;max-width:340px}.faconnage-page .sticky{padding:90px 10px 16px}.faconnage-page .stage{height:55vh}.faconnage-page .overlay{top:12px;left:12px;max-width:210px;padding:10px 12px}.faconnage-page .overlay h2{font-size:16px}.faconnage-page .result{font-size:12px;bottom:10px;right:10px;max-width:190px}.faconnage-info-grid{grid-template-columns:1fr}.faconnage-details{padding:60px 18px 95px}}
 @media(prefers-reduced-motion:reduce){.faconnage-page .choices button{transition:none}}
+
+/* Déroulé narratif calqué sur les étapes de l'animation de pose */
+.faconnage-page .faconnage-step-counter{display:flex;align-items:center;justify-content:center;gap:14px;max-width:900px;width:95%;margin:16px auto 0;color:var(--ink,#26363b);font-size:14px}
+.faconnage-page .faconnage-step-counter span{font-size:12px;letter-spacing:1px;color:var(--accent,#ef681e);font-weight:800;white-space:nowrap}
+.faconnage-page .faconnage-step-counter strong{font-weight:700}
+.faconnage-page .faconnage-timeline{display:flex;justify-content:space-between;gap:8px;max-width:900px;width:90%;color:var(--muted,#756b5f);font-size:11px;text-align:center}
+.faconnage-page .faconnage-timeline span{flex:1}
+@media(max-width:700px){.faconnage-page .faconnage-step-counter{font-size:12px;margin-top:12px}.faconnage-page .faconnage-timeline{font-size:9px;gap:2px}.faconnage-page .bar{margin-top:11px}}
