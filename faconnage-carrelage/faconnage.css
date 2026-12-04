@@ -1,1 +1,38 @@
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f3ef;color:#18332e;font-family:Arial,sans-serif}header{text-align:center;padding:50px 18px 22px}.brand{font-weight:800;letter-spacing:3px;font-size:19px;color:inherit;text-decoration:none}.brand small{font-size:10px}h1{font-family:Georgia,serif;font-size:clamp(28px,5vw,56px);font-weight:400;margin:23px 0 8px}header p{color:#61716d}.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px}.choices button{cursor:pointer;border:1px solid #bec9c3;border-radius:12px;background:white;color:#1b3c34;padding:14px 19px;font-weight:700}.choices button.active{background:#0b5044;color:white}.track{height:310vh}.sticky{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px;overflow:hidden}.stage{position:relative;width:min(1100px,100%);height:min(65vh,600px);border-radius:24px;background:radial-gradient(ellipse at 60% 25%,#e9e9e2,#b8c2bb);box-shadow:0 20px 70px #17372b20;overflow:hidden}.stage svg{width:100%;height:100%}.overlay{position:absolute;top:20px;left:22px;z-index:2;background:#ffffffd9;border-radius:14px;padding:15px;max-width:290px}.overlay h2{margin:0 0 7px;font-size:19px}.overlay p{margin:0;font-size:13px;line-height:1.5}.result{position:absolute;right:20px;bottom:25px;background:#ffffffed;border-radius:12px;padding:12px 18px;font-weight:700;max-width:240px}.bar{height:5px;background:#d3d9d4;width:min(900px,90%);border-radius:4px;margin:18px}#fill{height:100%;width:0;background:#0b7766;border-radius:4px}.hint{font-size:13px;letter-spacing:2px}.after{padding:80px 20px;text-align:center}.after p{line-height:1.6}.cta{display:inline-block;color:white;background:#0b5044;border-radius:30px;padding:15px 25px;text-decoration:none}.after a{color:#0b5044}.after .cta{color:white}@media(max-width:600px){.overlay{top:12px;left:12px;max-width:220px;padding:10px}.overlay h2{font-size:15px}.stage{height:55vh}.result{font-size:12px;bottom:10px;right:10px}header{padding-top:30px}}
+/* Identité visuelle commune à LL CARRELAGE CONCEPTION */
+.faconnage-page{--fac-ink:var(--ink,#26363b);--fac-orange:var(--accent,#ef681e);--fac-surface:var(--surface,#fbf8f4);background:#fff;color:var(--fac-ink)}
+.faconnage-intro{padding:145px 22px 40px;background:var(--fac-surface);text-align:center}
+.faconnage-intro .section-header{max-width:860px;margin:0 auto}
+.faconnage-intro h1{font-size:clamp(2rem,5vw,4rem);line-height:1.13;letter-spacing:-.03em;margin:15px auto 20px}
+.faconnage-intro h1 span{color:var(--fac-orange)}
+.faconnage-intro .section-text{margin:0 auto;max-width:740px}
+.faconnage-page .choices{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:30px auto 0}
+.faconnage-page .choices button{cursor:pointer;border:1px solid #d6cec5;border-radius:12px;background:#fff;color:var(--fac-ink);padding:14px 22px;font:700 15px Arial,sans-serif;transition:background .2s,border-color .2s,color .2s}
+.faconnage-page .choices button:hover,.faconnage-page .choices button:focus-visible{border-color:var(--fac-orange)}
+.faconnage-page .choices button.active{background:var(--fac-orange);border-color:var(--fac-orange);color:#fff}
+.faconnage-page .track{height:310vh}
+.faconnage-page .sticky{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:100px 18px 22px;overflow:hidden;background:#fff}
+.faconnage-page .stage{position:relative;width:min(1100px,100%);height:min(64vh,580px);border:1px solid #e8dfd5;border-radius:var(--radius,18px);background:radial-gradient(ellipse at 60% 24%,#f8f3ec,#d7c7b5);box-shadow:var(--shadow,0 24px 70px #0002);overflow:hidden}
+.faconnage-page .stage svg{width:100%;height:100%;display:block}
+.faconnage-page .overlay{position:absolute;top:20px;left:20px;z-index:2;background:#fffffff0;border-left:4px solid var(--fac-orange);border-radius:10px;padding:15px 19px;max-width:295px;box-shadow:0 10px 24px #0001}
+.faconnage-page .overlay .eyebrow{font-size:11px;margin:0 0 6px}
+.faconnage-page .overlay h2{font-size:20px;margin:0 0 8px;line-height:1.2}
+.faconnage-page .overlay p:last-child{font-size:13px;line-height:1.5;margin:0}
+.faconnage-page .result{position:absolute;right:18px;bottom:20px;background:#fff;border-radius:10px;border:1px solid #e8dfd5;padding:12px 17px;font-size:14px;font-weight:700}
+.faconnage-page .bar{height:5px;background:#e8dfd5;width:min(900px,90%);border-radius:6px;margin:18px auto 8px;overflow:hidden}
+.faconnage-page #fill{height:100%;width:0;background:var(--fac-orange);border-radius:6px}
+.faconnage-page .hint{font-size:12px;letter-spacing:1.3px;text-align:center;color:var(--muted)}
+.faconnage-details{background:var(--fac-surface);padding:85px 24px}
+.faconnage-details .section-header{text-align:center;max-width:760px;margin:0 auto 34px}
+.faconnage-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1150px;margin:0 auto}
+.faconnage-info-grid article{background:#fff;border:1px solid #eee3d7;border-radius:var(--radius,18px);padding:30px 25px;box-shadow:0 10px 25px #26363b0a}
+.faconnage-info-grid article span{color:var(--fac-orange);font-weight:800;font-size:14px}
+.faconnage-info-grid h3{margin:14px 0 12px;font-size:21px}
+.faconnage-info-grid p{line-height:1.6;color:var(--muted)}
+.faconnage-note{font-size:13px;color:var(--muted);max-width:1000px;margin:22px auto 65px;text-align:center}
+.faconnage-cta{max-width:1000px;margin:0 auto;background:#26363b;color:#fff;text-align:center;padding:55px 25px;border-radius:var(--radius,18px)}
+.faconnage-cta h2{font-size:clamp(1.7rem,3vw,2.7rem);margin:14px 0}
+.faconnage-cta p{margin:0 auto 20px}
+.faconnage-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.faconnage-page .faconnage-cta .btn.secondary{color:#fff;border-color:#fff}
+@media(max-width:700px){.faconnage-intro{padding-top:120px}.faconnage-page .choices button{flex:1 1 100%;max-width:340px}.faconnage-page .sticky{padding:90px 10px 16px}.faconnage-page .stage{height:55vh}.faconnage-page .overlay{top:12px;left:12px;max-width:210px;padding:10px 12px}.faconnage-page .overlay h2{font-size:16px}.faconnage-page .result{font-size:12px;bottom:10px;right:10px;max-width:190px}.faconnage-info-grid{grid-template-columns:1fr}.faconnage-details{padding:60px 18px 95px}}
+@media(prefers-reduced-motion:reduce){.faconnage-page .choices button{transition:none}}
