@@ -16,14 +16,18 @@ fill.style.width=(p*100).toFixed(2)+'%';
 // Déplacement linéaire : pas de pause ou de mouvement autonome.
 const cut=clamp((p-.08)/.82);
 const x=140+675*cut;
+// Projection du bord avant après rotation de -12 degrés autour de (500,320).
+const radians=-12*Math.PI/180;
+const contactX=500+Math.cos(radians)*(x-500)-Math.sin(radians)*(305-320);
+const contactY=320+Math.sin(radians)*(x-500)+Math.cos(radians)*(305-320);
 const atStart=p<.08,atEnd=p>.90;
 // Le disque est tangent au chant dès le début du passage et le reste jusqu'au bout.
 // Centre du disque (x,253), rayon 52 : bord inférieur exactement à y=305.
 const lift=atStart?160*(1-clamp(p/.08)):atEnd?160*clamp((p-.90)/.10):0;
-tool.setAttribute('transform',`translate(${(x-79).toFixed(2)} ${(-lift).toFixed(2)})`);
+tool.setAttribute('transform',`translate(${(contactX-79).toFixed(2)} ${(contactY-305-lift).toFixed(2)})`);
 wheel.setAttribute('transform',`translate(79 253) rotate(${(cut*2600).toFixed(1)})`);
 const touching=p>=.08&&p<=.90;
-particles.setAttribute('transform',`translate(${x.toFixed(2)} 305)`);
+particles.setAttribute('transform',`translate(${contactX.toFixed(2)} ${contactY.toFixed(2)})`);
 particles.setAttribute('opacity',touching&&cut>0&&cut<1?'.9':'0');
 const stage=p<.08?0:p<.15?1:p<.78?2:p<.92?3:4;
 $('faconnage-counter').textContent=String(stage+1).padStart(2,'0')+' / 05';
