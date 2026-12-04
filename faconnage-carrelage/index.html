@@ -78,9 +78,11 @@
 <path d="M433 425L899 205V229L433 451Z" fill="url(#slab-side)"/>
 <path d="M92 340L433 425" fill="none" stroke="#c6c5c0" stroke-width="2"/>
 <path d="M433 425L899 205" fill="none" stroke="#e0e0d9" stroke-width="2.4"/>
-<!-- Matière façonnée révélée uniquement derrière le point de contact -->
+<!-- La bande supérieure est réellement masquée puis remplacée par une surface usinée. -->
+<path id="profile-top" d="" fill="url(#bevel-light)" stroke="none"/>
+<!-- Profil transversal en coupe : chanfrein plan ou rayon courbe, sur le chant oblique. -->
 <path id="profile-face" d="" fill="url(#bevel-light)"/>
-<path id="profile-shadow" d="" fill="#72766f" opacity=".65"/>
+<path id="profile-shadow" d="" fill="#50544f" opacity=".5"/>
 <path id="profile-highlight" d="" stroke="#f5f3e9" stroke-width="2.6" fill="none" stroke-linecap="round"/>
 <path id="profile-depth" d="" stroke="#a9aca5" stroke-width="2" fill="none"/>
 <g id="section-reveal" opacity="0"><path id="section-shape" d="" fill="none" stroke="#f5eee0" stroke-width="4"/></g>
@@ -147,5 +149,5 @@
 
 
 <script src="/script.js?v=20260812b" defer></script>
-<script src="/faconnage-carrelage/faconnage.js?v=20261204-showroom6" defer></script>
+<script src="/faconnage-carrelage/faconnage.js?v=20261204-realprofile7" defer></script>
 </body></html>
