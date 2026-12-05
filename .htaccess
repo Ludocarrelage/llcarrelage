@@ -1,5 +1,8 @@
 RewriteEngine On
 
+# Page de façonnage retirée définitivement, y compris les anciennes ressources.
+RewriteRule ^faconnage-carrelage(?:/|$) - [G,L]
+
 # Ancien calculateur indépendant : utiliser la rentabilité intégrée.
 RewriteRule ^simulateur/rentabilite\.html$ https://llcarrelage.fr/simulateur/ [R=301,L]
 
