@@ -1,9 +1,10 @@
 "use strict";
-// Contours administratifs des 25 communes à partir d'une seule réponse GeoJSON.
+// Contours administratifs préfiltrés, hébergés avec le site.
 document.addEventListener("DOMContentLoaded", async () => {
   const element = document.getElementById("geoCoverageMap");
   const status = document.getElementById("geoMapStatus");
   if (!element) return;
+  const loading = element.querySelector(".geo-map-loading");
   if (typeof L === "undefined") {
     element.textContent = "La carte n’a pas pu être chargée. Retrouvez les 25 villes dans la liste ci-dessous.";
     return;
@@ -15,10 +16,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom:18
   }).addTo(map);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
   try {
-    // Une seule requête GeoJSON pour toutes les communes du département.
-    // Les contours sont ensuite filtrés localement sur les 25 villes desservies.
-    const response = await fetch("https://geo.api.gouv.fr/departements/77/communes?fields=nom,code&format=geojson&geometry=contour");
+    const response = await fetch("/coverage-communes-20261208.json", {signal: controller.signal});
     if (!response.ok) throw new Error("HTTP "+response.status);
     const data = await response.json();
     const features = data.type === "FeatureCollection" ? data.features : Array.isArray(data) ? data : [];
@@ -49,6 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       count++;
     }
     if (!count) throw new Error("Aucun contour reconnu");
+    map.attributionControl.addAttribution('<a href="https://www.data.gouv.fr/datasets/contours-administratifs">Contours : data.gouv.fr / IGN (2026)</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>');
     map.fitBounds(coverage.getBounds(),{padding:[24,24],maxZoom:11});
     if (status) status.textContent = count === towns.length
       ? "Les 25 communes sont colorées selon leurs limites administratives réelles. Cliquez sur une commune pour accéder à sa page."
@@ -56,5 +58,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (error) {
     console.error("LL Carrelage : erreur de carte des communes",error);
     if (status) status.textContent = "Les contours géographiques ne sont pas disponibles pour le moment. Les 25 communes restent accessibles dans la liste ci-dessous.";
+  } finally {
+    clearTimeout(timeout);
+    loading?.remove();
   }
 });
