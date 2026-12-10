@@ -96,7 +96,7 @@
   const params = new URLSearchParams(window.location.search);
   const service = params.get('service');
   const allowed = { carrelage: 'Carrelage', peinture: 'Peinture', placo: 'Placo', autres: 'Autres' };
-  const selected = allowed[service.toLowerCase()];
+  const selected = allowed[(service || '').toLowerCase()];
   const field = document.querySelector('form.quote-form select[name="service"]');
   if (selected && field) field.value = selected;
   const form = document.querySelector('form.quote-form');
@@ -104,9 +104,6 @@
   const phone = form?.querySelector('input[name="telephone"]');
   if (phone) {
     phone.addEventListener('input', () => phone.setCustomValidity(''));
-    phone.addEventListener('invalid', () => {
-      if (phone.validity.customError) return;
-    });
   }
   if (form && button) {
     form.addEventListener('submit', event => {
