@@ -61,21 +61,19 @@
   </header>
 <main class="devis-page"><div class="devis-wrap">
 <a class="devis-back" href="/">← Retour à l'accueil</a>
-<div class="devis-intro"><p class="badge">LL Carrelage Conception · Val d’Europe (77)</p><h1>Parlons de <span>votre projet</span></h1><p>Carrelage, salle de bain, peinture ou placo : décrivez vos travaux pour recevoir un devis personnalisé et gratuit.</p></div>
+<div class="devis-intro"><p class="badge">LL Carrelage Conception · Val d’Europe (77)</p><h1>Parlons de <span>votre projet</span></h1><p>Quelques informations suffisent. Décrivez votre besoin en moins d’une minute et nous vous recontacterons.</p></div>
 <div class="devis-panel">
 <form class="quote-form" action="/devis/envoyer.php" method="post">
 <label>Type de travaux<select name="service" required><option value="">Choisir une prestation</option><option>Carrelage</option><option>Peinture</option><option>Placo</option><option>Autres</option></select></label>
-<label>Nature du chantier<select name="nature" required><option>Rénovation</option><option>Neuf</option></select></label>
 <label>Commune du chantier<input name="ville" maxlength="100" required autocomplete="address-level2" placeholder="Ex. Serris"></label>
-<label>Surface estimée en m² (facultatif)<input name="surface" type="number" min="0" max="100000" step="0.1" placeholder="Ex. 35"></label>
-<label class="full">Décrivez votre projet<textarea name="projet" rows="5" maxlength="3000" required placeholder="Type de travaux, pièces concernées, délais souhaités…"></textarea></label>
+<label class="full">Quelques mots sur votre projet (facultatif)<textarea name="projet" rows="3" maxlength="3000" placeholder="Ex. Carrelage de cuisine, rénovation d’une chambre…"></textarea></label>
 <label>Nom et prénom<input name="nom" maxlength="120" autocomplete="name" required></label>
 <label>Votre téléphone<input name="telephone" type="tel" maxlength="30" autocomplete="tel" required></label>
-<label class="full">Votre adresse e-mail<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+<label class="full">Votre adresse e-mail (facultatif)<input name="email" type="email" maxlength="200" autocomplete="email"></label>
 <label class="full consent"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que mes coordonnées soient utilisées pour répondre à ma demande de devis.</span></label>
 <div class="hidden-field" aria-hidden="true"><label>Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="full hint">Vos informations servent uniquement à traiter votre demande. Contact : <a href="mailto:llcarrelage@outlook.fr">llcarrelage@outlook.fr</a>.</p>
-<button class="full" type="submit">Envoyer ma demande de devis →</button>
+<button class="full" type="submit">Être rappelé pour mon devis →</button>
 </form>
 </div></div></main>
 <footer class="footer">
