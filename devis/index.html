@@ -90,5 +90,16 @@
     <a href="/devis/">Demander un devis</a>
   </footer>
 
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const service = params.get('service');
+  if (!service) return;
+  const allowed = { carrelage: 'Carrelage', peinture: 'Peinture', placo: 'Placo', autres: 'Autres' };
+  const selected = allowed[service.toLowerCase()];
+  const field = document.querySelector('form.quote-form select[name="service"]');
+  if (selected && field) field.value = selected;
+})();
+</script>
 <script src="/script.js?v=20260915a"></script>
 </body></html>
