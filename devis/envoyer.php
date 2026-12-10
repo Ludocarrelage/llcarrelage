@@ -15,7 +15,7 @@ foreach (['service','nature','ville','projet','nom','email','telephone'] as $key
   if ($fields[$key] === '') { http_response_code(400); exit('Champs obligatoires manquants'); }
 }
 if (($_POST['consentement'] ?? '') !== 'oui' || !filter_var($fields['email'], FILTER_VALIDATE_EMAIL)) { http_response_code(400); exit('Coordonnées invalides'); }
-if (!in_array($fields['service'], ['Carrelage / Faïence','Salle de bain / Douche italienne','Peinture / Enduits','Placo / Isolation','Autres travaux'], true) || !in_array($fields['nature'], ['Rénovation','Neuf'], true)) { http_response_code(400); exit('Choix invalide'); }
+if (!in_array($fields['service'], ['Carrelage','Peinture','Placo','Autres'], true) || !in_array($fields['nature'], ['Rénovation','Neuf'], true)) { http_response_code(400); exit('Choix invalide'); }
 foreach (['ville'=>100,'projet'=>3000,'nom'=>120,'email'=>200,'telephone'=>30] as $key=>$max) {
   if (strlen($fields[$key]) > $max * 4) { http_response_code(400); exit('Champ trop long'); }
 }
