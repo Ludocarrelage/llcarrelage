@@ -1,1 +1,96 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>Demande de devis gratuit | LL Carrelage Conception</title><meta name="description" content="Demandez votre devis carrelage, peinture ou placo à Val d'Europe."><link rel="canonical" href="https://llcarrelage.fr/devis/"><link rel="stylesheet" href="/styles.css"><style>main{max-width:760px;margin:125px auto 60px;padding:24px}h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:12px}p{margin-bottom:22px}.quote-form{display:grid;gap:17px}.quote-form label{font-weight:700;display:grid;gap:6px}.quote-form input,.quote-form select,.quote-form textarea{padding:13px;border:1px solid #b5aaa0;border-radius:8px;width:100%;background:#fff}.quote-form button{padding:16px;background:#ef681e;color:white;border:0;border-radius:9px;font-weight:700;cursor:pointer}.hint{font-size:.9rem;color:#756b5f}.hidden-field{position:absolute;left:-10000px}</style></head><body><main><a href="/">← Retour à l'accueil</a><h1>Demandez votre devis gratuit</h1><p>Décrivez votre chantier à Val d'Europe et ses alentours. Nous vous recontactons pour échanger sur votre projet.</p><form class="quote-form" action="/devis/envoyer.php" method="post"><label>Type de travaux<select name="service" required><option value="">Choisir</option><option>Carrelage / Faïence</option><option>Salle de bain / Douche italienne</option><option>Peinture / Enduits</option><option>Placo / Isolation</option><option>Autres travaux</option></select></label><label>Nature du chantier<select name="nature" required><option>Rénovation</option><option>Neuf</option></select></label><label>Commune du chantier<input name="ville" maxlength="100" required autocomplete="address-level2"></label><label>Surface estimée en m² (facultatif)<input name="surface" type="number" min="0" max="100000" step="0.1"></label><label>Votre projet<textarea name="projet" rows="5" maxlength="3000" required></textarea></label><label>Nom et prénom<input name="nom" maxlength="120" autocomplete="name" required></label><label>Votre adresse e-mail<input name="email" type="email" maxlength="200" autocomplete="email" required></label><label>Votre téléphone<input name="telephone" type="tel" maxlength="30" autocomplete="tel" required></label><label><span><input type="checkbox" name="consentement" value="oui" required style="width:auto"> J'accepte que mes coordonnées soient utilisées pour répondre à ma demande de devis.</span></label><div class="hidden-field" aria-hidden="true"><label>Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label></div><p class="hint">Les informations sont utilisées uniquement pour traiter votre demande. Contact : llcarrelage@outlook.fr.</p><button type="submit">Envoyer ma demande de devis</button></form></main></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Demandez votre devis gratuit en carrelage, salle de bain, peinture ou placo à Val d'Europe.">
+<title>Demande de devis gratuit | LL Carrelage Conception</title>
+<link rel="canonical" href="https://llcarrelage.fr/devis/">
+<link rel="icon" type="image/png" href="/images/favicon-ll-carrelage-conception.png">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.devis-page{padding:clamp(125px,14vw,165px) 20px 85px;background:linear-gradient(180deg,var(--surface),#fff 48%);min-height:100vh}
+.devis-wrap{max-width:900px;margin:auto}
+.devis-intro{text-align:center;margin:0 auto 34px;max-width:680px}
+.devis-intro .badge{display:inline-block;margin-bottom:16px}
+.devis-intro h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.13;color:var(--ink);margin-bottom:18px}
+.devis-intro h1 span{color:var(--accent)}
+.devis-intro p{color:var(--muted);font-size:1.05rem}
+.devis-panel{background:white;border:1px solid var(--stone);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(22px,5vw,46px)}
+.quote-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.quote-form label{font-weight:700;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.quote-form input:not([type=checkbox]),.quote-form select,.quote-form textarea{width:100%;padding:14px 15px;border:1px solid #cfc6bc;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:400;min-width:0}
+.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.quote-form .full{grid-column:1/-1}
+.quote-form .consent{flex-direction:row;align-items:flex-start;font-weight:400;font-size:.94rem}
+.quote-form .consent input{margin-top:5px;accent-color:var(--accent)}
+.quote-form .hint{color:var(--muted);font-size:.87rem;font-weight:400}
+.quote-form button{cursor:pointer;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:700;padding:17px 24px;font:inherit;transition:background .2s}
+.quote-form button:hover{background:#d65715}
+.hidden-field{position:absolute;left:-10000px}
+.devis-back{display:inline-block;margin-bottom:24px;color:var(--muted);font-weight:700}
+@media(max-width:680px){.quote-form{grid-template-columns:1fr}.devis-page{padding-top:120px;padding-bottom:110px}.devis-panel{padding:22px 18px}}
+</style>
+</head>
+<body>
+<header class="navbar">
+    <a href="/" class="logo" aria-label="Accueil LL Carrelage Conception">
+      <picture><source srcset="/images/logo-ll-carrelage-conception.webp" type="image/webp"><img src="/images/logo-ll-carrelage-conception.webp" alt="LL Carrelage Conception" width="640" height="640" decoding="async" /></picture>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+      <a href="/#prestations">Prestations</a>
+      <a href="/#realisations">Réalisations</a>
+      <a href="/#devis">Estimer</a>
+      <a href="/devis/">Demander un devis</a>
+      <a href="/#avis">Avis clients</a>
+      <a href="/zones-intervention/">Zones d’intervention</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+
+    <a class="header-phone" href="tel:+33618855886" aria-label="Appeler LL Carrelage Conception au 06 18 85 58 86">
+      <span aria-hidden="true">☎</span>
+      06 18 85 58 86
+    </a>
+  </header>
+<main class="devis-page"><div class="devis-wrap">
+<a class="devis-back" href="/">← Retour à l'accueil</a>
+<div class="devis-intro"><p class="badge">LL Carrelage Conception · Val d’Europe (77)</p><h1>Parlons de <span>votre projet</span></h1><p>Carrelage, salle de bain, peinture ou placo : décrivez vos travaux pour recevoir un devis personnalisé et gratuit.</p></div>
+<div class="devis-panel">
+<form class="quote-form" action="/devis/envoyer.php" method="post">
+<label>Type de travaux<select name="service" required><option value="">Choisir une prestation</option><option>Carrelage / Faïence</option><option>Salle de bain / Douche italienne</option><option>Peinture / Enduits</option><option>Placo / Isolation</option><option>Autres travaux</option></select></label>
+<label>Nature du chantier<select name="nature" required><option>Rénovation</option><option>Neuf</option></select></label>
+<label>Commune du chantier<input name="ville" maxlength="100" required autocomplete="address-level2" placeholder="Ex. Serris"></label>
+<label>Surface estimée en m² (facultatif)<input name="surface" type="number" min="0" max="100000" step="0.1" placeholder="Ex. 35"></label>
+<label class="full">Décrivez votre projet<textarea name="projet" rows="5" maxlength="3000" required placeholder="Type de travaux, pièces concernées, délais souhaités…"></textarea></label>
+<label>Nom et prénom<input name="nom" maxlength="120" autocomplete="name" required></label>
+<label>Votre téléphone<input name="telephone" type="tel" maxlength="30" autocomplete="tel" required></label>
+<label class="full">Votre adresse e-mail<input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+<label class="full consent"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que mes coordonnées soient utilisées pour répondre à ma demande de devis.</span></label>
+<div class="hidden-field" aria-hidden="true"><label>Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="full hint">Vos informations servent uniquement à traiter votre demande. Contact : <a href="mailto:llcarrelage@outlook.fr">llcarrelage@outlook.fr</a>.</p>
+<button class="full" type="submit">Envoyer ma demande de devis →</button>
+</form>
+</div></div></main>
+<footer class="footer">
+    <div class="footer-brand">
+      <a href="/" class="logo footer-logo" aria-label="Retour à l'accueil">
+        <picture><source srcset="/images/logo-ll-carrelage-conception.webp" type="image/webp"><img src="/images/logo-ll-carrelage-conception.webp" alt="LL Carrelage Conception" width="640" height="640" loading="lazy" decoding="async" /></picture>
+      </a>
+      <div class="footer-details">
+        <p>© LL Carrelage Conception</p>
+        <a href="mailto:llcarrelage@outlook.fr">llcarrelage@outlook.fr</a>
+        <a href="tel:+33618855886">06 18 85 58 86</a>
+      </div>
+    </div>
+    <a href="/devis/">Demander un devis</a>
+  </footer>
+<nav class="mobile-contact-bar" aria-label="Contacter LL Carrelage Conception"><a href="tel:+33618855886">Appeler</a><a class="mobile-contact-whatsapp" href="https://wa.me/33618855886" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="mobile-contact-project" href="/devis/">Devis</a></nav>
+<script src="/script.js?v=20260915a"></script>
+</body></html>
