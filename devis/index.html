@@ -26,6 +26,7 @@
 .quote-form .hint{color:var(--muted);font-size:.87rem;font-weight:400}
 .quote-form button{cursor:pointer;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:700;padding:17px 24px;font:inherit;transition:background .2s}
 .quote-form button:hover{background:#d65715}
+.quote-form button:disabled{opacity:.7;cursor:wait}
 .hidden-field{position:absolute;left:-10000px}
 .devis-back{display:inline-block;margin-bottom:24px;color:var(--muted);font-weight:700}
 @media(max-width:680px){.quote-form{grid-template-columns:1fr}.devis-page{padding-top:120px;padding-bottom:110px}.devis-panel{padding:22px 18px}}
@@ -68,7 +69,7 @@
 <label>Commune du chantier<input name="ville" maxlength="100" required autocomplete="address-level2" placeholder="Ex. Serris"></label>
 <label class="full">Quelques mots sur votre projet (facultatif)<textarea name="projet" rows="3" maxlength="3000" placeholder="Ex. Carrelage de cuisine, rénovation d’une chambre…"></textarea></label>
 <label>Nom et prénom<input name="nom" maxlength="120" autocomplete="name" required></label>
-<label>Votre téléphone<input name="telephone" type="tel" maxlength="30" autocomplete="tel" required></label>
+<label>Votre téléphone<input name="telephone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" required placeholder="06 12 34 56 78"></label>
 <label class="full">Votre adresse e-mail (facultatif)<input name="email" type="email" maxlength="200" autocomplete="email"></label>
 <label class="full consent"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que mes coordonnées soient utilisées pour répondre à ma demande de devis.</span></label>
 <div class="hidden-field" aria-hidden="true"><label>Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -94,11 +95,39 @@
 (function () {
   const params = new URLSearchParams(window.location.search);
   const service = params.get('service');
-  if (!service) return;
   const allowed = { carrelage: 'Carrelage', peinture: 'Peinture', placo: 'Placo', autres: 'Autres' };
   const selected = allowed[service.toLowerCase()];
   const field = document.querySelector('form.quote-form select[name="service"]');
   if (selected && field) field.value = selected;
+  const form = document.querySelector('form.quote-form');
+  const button = form?.querySelector('button[type="submit"]');
+  const phone = form?.querySelector('input[name="telephone"]');
+  if (phone) {
+    phone.addEventListener('input', () => phone.setCustomValidity(''));
+    phone.addEventListener('invalid', () => {
+      if (phone.validity.customError) return;
+    });
+  }
+  if (form && button) {
+    form.addEventListener('submit', event => {
+      const value = (phone?.value || '').trim();
+      const digits = value.replace(/\D/g, '');
+      const valid = /^[+\d\s().-]+$/.test(value) && digits.length >= 9 && digits.length <= 15;
+      if (!valid) {
+        event.preventDefault();
+        phone.setCustomValidity('Saisissez un numéro de téléphone valide (9 à 15 chiffres).');
+        phone.reportValidity();
+        return;
+      }
+      if (button.disabled) { event.preventDefault(); return; }
+      button.disabled = true;
+      button.textContent = 'Envoi de votre demande…';
+    });
+    window.addEventListener('pageshow', () => {
+      button.disabled = false;
+      button.textContent = 'Être rappelé pour mon devis →';
+    });
+  }
 })();
 </script>
 <script src="/script.js?v=20260915a"></script>
