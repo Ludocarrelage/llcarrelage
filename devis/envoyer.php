@@ -20,7 +20,15 @@ foreach (['ville'=>100,'projet'=>3000,'nom'=>120,'email'=>200,'telephone'=>30] a
   if (strlen($fields[$key]) > $max * 4) { http_response_code(400); exit('Champ trop long'); }
 }
 if ($fields['surface'] !== '' && (!is_numeric($fields['surface']) || (float)$fields['surface'] < 0 || (float)$fields['surface'] > 100000)) { http_response_code(400); exit('Surface invalide'); }
+// Configuration privée placée au même niveau que public_html (jamais dans GitHub).
+$configFile = dirname(__DIR__, 2) . '/private_config/resend.php';
 $key = getenv('RESEND_API_KEY');
+if (!$key && is_file($configFile) && is_readable($configFile)) {
+  $config = require $configFile;
+  if (is_array($config) && isset($config['api_key']) && is_string($config['api_key'])) {
+    $key = $config['api_key'];
+  }
+}
 if (!$key) { http_response_code(503); exit('Service temporairement indisponible'); }
 $lines = ["Nouvelle demande de devis LL CARRELAGE", ""];
 foreach ($fields as $label=>$value) { $lines[] = strtoupper($label) . " : " . $value; }
